@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElectronShot — Capturas de tela com anotações em segundos</title>
+  <meta name="description" content="Ferramenta de captura de tela com seleção, anotações e exportação — 100% local e privada. Windows, Linux e macOS. Grátis, MIT." />
+  <meta property="og:title" content="ElectronShot — Capturas de tela com anotações em segundos" />
+  <meta property="og:description" content="Pressione PrintScreen, selecione, anote e exporte. 100% local e privado." />
+  <!-- ajuste o nome de usuário na URL abaixo se o seu GitHub não for "sidneyspe" -->
+  <meta property="og:image" content="https://sidneyspe.github.io/electronshot/hero.png" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📸</text></svg>" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-card: rgba(30, 41, 59, 0.65);
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #a78bfa;
+      --accent-deep: #7c3aed;
+      --cyan: #22d3ee;
+      --radius: 14px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===== topbar ===== */
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(11, 17, 32, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
+    .brand { font-weight: 700; font-size: 17px; color: var(--text); }
+    .brand span { margin-right: 8px; }
+    .topbar nav { margin-left: auto; display: flex; gap: 22px; flex-wrap: wrap; }
+    .topbar nav a { color: var(--muted); font-size: 14.5px; }
+    .topbar nav a:hover { color: var(--text); text-decoration: none; }
+
+    /* ===== hero ===== */
+    .hero { padding: 72px 0 24px; text-align: center; position: relative; }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 45% at 50% 0%, rgba(124, 58, 237, 0.28), transparent);
+      pointer-events: none;
+    }
+    .hero .wrap { position: relative; }
+    .badge {
+      display: inline-block; font-size: 13px; font-weight: 600; color: var(--cyan);
+      background: rgba(34, 211, 238, 0.12); border: 1px solid rgba(34, 211, 238, 0.4);
+      padding: 3px 14px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.15; letter-spacing: -0.5px; }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--accent), var(--cyan));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p.tagline { margin: 16px auto 28px; max-width: 640px; color: var(--muted); font-size: 17px; }
+    .cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 12px 26px; border-radius: 10px;
+      font-size: 15.5px; font-weight: 600; text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn:hover { transform: translateY(-2px); text-decoration: none; }
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent-deep), #6d28d9);
+      border: 1px solid rgba(167, 139, 250, 0.5);
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35);
+    }
+    .btn-ghost { color: var(--text); background: rgba(148, 163, 184, 0.12); border: 1px solid var(--border); }
+    .btn-ghost:hover { background: rgba(148, 163, 184, 0.2); }
+    .hero .meta { margin-top: 14px; font-size: 13px; color: #64748b; }
+    .hero-art {
+      display: block; width: min(560px, 92%); margin: 40px auto 0;
+      border-radius: 20px;
+      box-shadow: 0 24px 80px rgba(124, 58, 237, 0.35);
+    }
+    .pillars {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px; margin: 48px auto 0;
+    }
+    .pillar {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px 16px; font-size: 14px; color: var(--muted);
+    }
+    .pillar b { color: var(--text); display: block; margin-bottom: 2px; }
+
+    /* ===== seções ===== */
+    section { padding: 64px 0 0; }
+    h2 { font-size: clamp(24px, 3.4vw, 32px); margin-bottom: 8px; letter-spacing: -0.3px; }
+    .section-sub { color: var(--muted); margin-bottom: 32px; max-width: 680px; }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;
+    }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px 24px;
+    }
+    .card h3 { font-size: 16.5px; margin-bottom: 8px; }
+    .card h3 span { margin-right: 8px; }
+    .card p { color: var(--muted); font-size: 14.5px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    .table-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 6px 20px; overflow-x: auto; }
+    td { padding: 11px 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); color: var(--muted); }
+    tr:last-child td { border-bottom: none; }
+    kbd {
+      background: rgba(148, 163, 184, 0.18); border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 5px; padding: 2px 9px; font-family: ui-monospace, 'Cascadia Code', Menlo, monospace;
+      font-size: 12.5px; color: #f8fafc; white-space: nowrap;
+    }
+    .keys { text-align: right; width: 40%; }
+
+    /* ===== download ===== */
+    .download-box {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.18), rgba(34, 211, 238, 0.08));
+      border: 1px solid rgba(167, 139, 250, 0.4);
+      border-radius: var(--radius); padding: 32px; text-align: center;
+    }
+    .download-box .btn-primary { font-size: 17px; padding: 14px 34px; }
+    .download-box p { color: var(--muted); font-size: 14px; margin-top: 14px; }
+    .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 18px; text-align: left; }
+    .dl-item {
+      background: rgba(11, 17, 32, 0.5); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 16px; font-size: 13.5px; color: var(--muted);
+    }
+    .dl-item b { color: var(--text); }
+
+    /* ===== privacidade ===== */
+    .privacy { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .privacy .card { text-align: center; }
+    .privacy .card .icon { font-size: 30px; display: block; margin-bottom: 10px; }
+
+    /* ===== footer ===== */
+    footer { margin-top: 72px; border-top: 1px solid var(--border); padding: 28px 0 40px; text-align: center; color: #64748b; font-size: 13.5px; }
+    footer .credit { color: var(--text); font-size: 15px; margin: 6px 0; }
+    footer .credit a { color: var(--accent); font-weight: 600; }
+
+    @media (max-width: 640px) {
+      .topbar nav { display: none; }
+      .hero { padding-top: 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#"><span>📸</span>ElectronShot</a>
+      <nav>
+        <a href="#funcionalidades">Funcionalidades</a>
+        <a href="#atalhos">Atalhos</a>
+        <a href="#download">Download</a>
+        <a href="#privacidade">Privacidade</a>
+        <a href="https://gitlab.com/sidneyspe/electronshot">Código-fonte</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== hero ===== -->
+    <div class="hero">
+      <div class="wrap">
+        <span class="badge">v0.17.0 · grátis e open source (MIT)</span>
+        <h1>Capturas de tela com <em>anotações</em> em segundos</h1>
+        <p class="tagline">
+          Pressione <kbd>PrintScreen</kbd>, a tela congela, você seleciona, anota e exporta.
+          Ferramenta 100% local e privada — nenhuma chamada de rede, a imagem nunca sai da sua máquina.
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary" href="ElectronShot-Setup-0.17.0.exe" download>⬇️ Baixar para Windows</a>
+          <a class="btn btn-ghost" href="https://gitlab.com/sidneyspe/electronshot">⚡ Código-fonte</a>
+        </div>
+        <p class="meta">Windows x64 · instalador NSIS (~79 MB) · Linux e macOS via código-fonte</p>
+        <img class="hero-art" src="hero.png" alt="Arte do ElectronShot: captura com seleção e anotações, toolbar de ferramentas, escudo de privacidade e ícone de tray" />
+        <div class="pillars">
+          <div class="pillar"><b>🔒 100% local</b>zero chamadas de rede</div>
+          <div class="pillar"><b>🖥️ Multi-monitor</b>uma overlay por display</div>
+          <div class="pillar"><b>🌐 pt-BR / en-US</b>idioma trocado na hora</div>
+          <div class="pillar"><b>📄 Licença MIT</b>livre para usar e modificar</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== funcionalidades ===== -->
+    <section id="funcionalidades">
+      <div class="wrap">
+        <h2>Funcionalidades</h2>
+        <p class="section-sub">
+          Tudo que você espera de uma ferramenta de captura profissional — seleção precisa,
+          anotações ricas e exportação imediata, sem sair do teclado.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <h3><span>🎯</span>Captura instantânea</h3>
+            <p>Atalho global configurável (<kbd>PrintScreen</kbd> por padrão): a tela congela e a
+            overlay abre em milissegundos. Seleção com redimensionamento por 8 alças e
+            opção de lembrar a última região.</p>
+          </div>
+          <div class="card">
+            <h3><span>🖥️</span>Multi-monitor</h3>
+            <p>Uma overlay por display — ou capture apenas o monitor sob o cursor,
+            como preferir. Nudge por setas e dimensões ao vivo <kbd>W × H</kbd>.</p>
+          </div>
+          <div class="card">
+            <h3><span>✏️</span>12 ferramentas de anotação</h3>
+            <p>Caneta, marca-texto, seta, linha, retângulo, elipse, texto com toolbar de
+            formatação (B/I/U/S, emojis), nota adesiva estilo post-it, contador automático,
+            borrar e pixelar.</p>
+          </div>
+          <div class="card">
+            <h3><span>🕹️</span>Manipulação universal</h3>
+            <p>Qualquer elemento inserido pode ser selecionado, movido, redimensionado,
+            rotacionado (<kbd>Shift</kbd> = snap de 15°) e apagado — com undo/redo íntegro
+            (<kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd>).</p>
+          </div>
+          <div class="card">
+            <h3><span>🎨</span>Paleta e color picker</h3>
+            <p>Roda de cores HSV completa com campo hexadecimal e cores salvas.
+            Recolorir uma shape isolada via clique-direito; contraste automático
+            para legibilidade sobre qualquer cor.</p>
+          </div>
+          <div class="card">
+            <h3><span>🖲️</span>Scroll ajusta o tamanho</h3>
+            <p>Scroll sobre a seleção muda espessura ou fonte com preview visual
+            na ponta do cursor — o quadrado mostra exatamente o tamanho que será aplicado.</p>
+          </div>
+          <div class="card">
+            <h3><span>📤</span>Exportação imediata</h3>
+            <p><kbd>Ctrl+C</kbd>/<kbd>Enter</kbd> copia a composição final para o clipboard;
+            <kbd>Ctrl+S</kbd> salva PNG/JPG direto no diretório configurado, sem diálogo.</p>
+          </div>
+          <div class="card">
+            <h3><span>⚙️</span>Configurações em abas</h3>
+            <p>Atalhos em modo "capturar tecla" com validação, hotkeys por ferramenta,
+            fonte padrão, paleta customizável, backup/importação em JSON e
+            iniciar com o sistema.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== atalhos ===== -->
+    <section id="atalhos">
+      <div class="wrap">
+        <h2>Atalhos essenciais</h2>
+        <p class="section-sub">Todos configuráveis nas configurações — estes são os padrões.</p>
+        <div class="table-card">
+          <table>
+            <tbody>
+              <tr><td>🟢 Iniciar a captura (de qualquer lugar do sistema)</td><td class="keys"><kbd>PrintScreen</kbd> · <kbd>Ctrl+Alt+A</kbd></td></tr>
+              <tr><td>📋 Copiar a composição para o clipboard</td><td class="keys"><kbd>Ctrl+C</kbd> / <kbd>Enter</kbd></td></tr>
+              <tr><td>💾 Salvar PNG/JPG</td><td class="keys"><kbd>Ctrl+S</kbd></td></tr>
+              <tr><td>↩️ Desfazer / refazer</td><td class="keys"><kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd></td></tr>
+              <tr><td>🗑️ Apagar o elemento selecionado</td><td class="keys"><kbd>Del</kbd></td></tr>
+              <tr><td>🧰 Trocar de ferramenta</td><td class="keys"><kbd>S P H A L R O T N C B M</kbd></td></tr>
+              <tr><td>🎨 Escolher cor da paleta</td><td class="keys"><kbd>1</kbd>–<kbd>9</kbd> / <kbd>0</kbd></td></tr>
+              <tr><td>🎡 Color picker de contexto</td><td class="keys"><kbd>Botão direito</kbd></td></tr>
+              <tr><td>↔️ Mover a seleção 1 px (10 px com Shift)</td><td class="keys"><kbd>Setas</kbd></td></tr>
+              <tr><td>❌ Cancelar / fechar a captura</td><td class="keys"><kbd>Esc</kbd></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== download ===== -->
+    <section id="download">
+      <div class="wrap">
+        <h2>Download</h2>
+        <p class="section-sub">Baixe direto desta página — sem cadastro, sem telemetria, sem bundling.</p>
+        <div class="download-box">
+          <a class="btn btn-primary" href="ElectronShot-Setup-0.17.0.exe" download>⬇️ ElectronShot Setup 0.17.0 (Windows x64 · ~79 MB)</a>
+          <p>🔗 download direto pelo navegador · sombra SHA-256 do arquivo publicada no repositório</p>
+          <div class="dl-grid">
+            <div class="dl-item"><b>🪟 Windows</b><br />Instalador NSIS assistido: licença → diretório → atalhos → finalizar. Opção de iniciar junto com o sistema; o <kbd>PrintScreen</kbd> passa a abrir a captura enquanto o app roda.</div>
+            <div class="dl-item"><b>🐧 Linux</b><br />AppImage e <b>.deb</b> — build a partir do código-fonte (<code>npm run dist:linux</code>). X11 com suporte total; Wayland via menu do tray.</div>
+            <div class="dl-item"><b>🍎 macOS</b><br />DMG via build (<code>npx electron-builder --mac dmg</code>). Exige permissão de Screen Recording; atalho alternativo <kbd>⌘⌥A</kbd>.</div>
+            <div class="dl-item"><b>⚠️ SmartScreen</b><br />Executável sem assinatura de certificado comercial: se o Windows alertar, clique em "Mais informações → Executar assim mesmo".</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== privacidade ===== -->
+    <section id="privacidade">
+      <div class="wrap">
+        <h2>Privacidade por padrão</h2>
+        <p class="section-sub">Nada de nuvem, nada de contas, nada de rastreamento.</p>
+        <div class="privacy">
+          <div class="card"><span class="icon">❌</span><b>Zero chamadas de rede</b><br />O app não tem nem dependência de rede — funciona 100% offline.</div>
+          <div class="card"><span class="icon">🖼️</span><b>Sua imagem não sai da máquina</b><br />A captura e as anotações vivem só na memória até você exportar.</div>
+          <div class="card"><span class="icon">💾</span><b>Configurações locais</b><br />Tudo salvo em <code>%APPDATA%/electronshot/settings.json</code> — portátil e auditável.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="credit">Desenvolvido por <a href="mailto:sidneyspe@gmail.com">sidneyspe</a> · <a href="mailto:sidneyspe@gmail.com">sidneyspe@gmail.com</a></div>
+      <p>
+        📸 ElectronShot · licença MIT ·
+        <a href="https://gitlab.com/sidneyspe/electronshot">código-fonte</a> ·
+        <a href="https://gitlab.com/sidneyspe/electronshot/-/releases">releases</a>
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
