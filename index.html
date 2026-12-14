@@ -176,16 +176,16 @@
     <!-- ===== hero ===== -->
     <div class="hero">
       <div class="wrap">
-        <span class="badge">v0.17.0 · grátis e open source (MIT)</span>
+        <span class="badge">v0.18.0 · grátis e open source (MIT)</span>
         <h1>Capturas de tela com <em>anotações</em> em segundos</h1>
         <p class="tagline">
           Pressione <kbd>PrintScreen</kbd>, a tela congela, você seleciona, anota e exporta.
           Ferramenta 100% local e privada — nenhuma chamada de rede, a imagem nunca sai da sua máquina.
         </p>
         <div class="cta">
-          <a class="btn btn-primary" href="ElectronShot-Setup-0.17.0.exe" download>⬇️ Baixar para Windows</a>
+          <a class="btn btn-primary" href="ElectronShot-Setup-0.18.0.exe" download>⬇️ Baixar para Windows</a>
         </div>
-        <p class="meta">Windows x64 · instalador NSIS (~79 MB)</p>
+        <p class="meta">Windows x64 · instalador NSIS (~83 MB)</p>
         <img class="hero-art" src="hero.png" alt="Arte do ElectronShot: captura com seleção e anotações, toolbar de ferramentas, escudo de privacidade e ícone de tray" />
         <div class="pillars">
           <div class="pillar"><b>🔒 100% local</b>zero chamadas de rede</div>
@@ -208,12 +208,14 @@
           <div class="card">
             <h3><span>🎯</span>Captura instantânea</h3>
             <p>Atalho global configurável (<kbd>PrintScreen</kbd> por padrão): a tela congela e a
-            overlay abre em milissegundos. Seleção com redimensionamento por 8 alças e
+            overlay abre em ~160 ms (captura GDI física + janelas pré-aquecidas). Seleção com
+            redimensionamento por 8 alças e
             opção de lembrar a última região.</p>
           </div>
           <div class="card">
             <h3><span>🖥️</span>Multi-monitor</h3>
-            <p>Uma overlay por display — ou capture apenas o monitor sob o cursor,
+            <p>Uma overlay por display (fallback GDI cobre monitores ausentes do DXGI) — ou capture
+            apenas o monitor sob o cursor,
             como preferir. Nudge por setas e dimensões ao vivo <kbd>W × H</kbd>.</p>
           </div>
           <div class="card">
@@ -231,7 +233,8 @@
           <div class="card">
             <h3><span>🎨</span>Paleta e color picker</h3>
             <p>Roda de cores HSV completa com campo hexadecimal e cores salvas.
-            Recolorir uma shape isolada via clique-direito; contraste automático
+            Dígitos de atalho (1–9) dentro das bolinhas; recolorir uma shape isolada via
+            clique-direito; contraste automático
             para legibilidade sobre qualquer cor.</p>
           </div>
           <div class="card">
@@ -284,7 +287,7 @@
         <h2>Download</h2>
         <p class="section-sub">Baixe direto desta página — sem cadastro, sem telemetria, sem bundling.</p>
         <div class="download-box">
-          <a class="btn btn-primary" href="ElectronShot-Setup-0.17.0.exe" download>⬇️ ElectronShot Setup 0.17.0 (Windows x64 · ~79 MB)</a>
+          <a class="btn btn-primary" href="ElectronShot-Setup-0.18.0.exe" download>⬇️ ElectronShot Setup 0.18.0 (Windows x64 · ~83 MB)</a>
           <p>🔗 download direto pelo navegador · sombra SHA-256 do arquivo publicada no repositório</p>
           <div class="dl-grid">
             <div class="dl-item"><b>🪟 Windows 10/11 · x64</b><br />Instalador NSIS assistido: licença → diretório → atalhos → finalizar. Opção de iniciar junto com o sistema; o <kbd>PrintScreen</kbd> passa a abrir a captura enquanto o app roda.</div>
