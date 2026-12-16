@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en-US">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ElectronShot — Capturas de tela com anotações em segundos</title>
-  <meta name="description" content="Ferramenta de captura de tela com seleção, anotações e exportação — 100% local e privada. Para Windows. Grátis, MIT." />
-  <meta property="og:title" content="ElectronShot — Capturas de tela com anotações em segundos" />
-  <meta property="og:description" content="Pressione PrintScreen, selecione, anote e exporte. 100% local e privado." />
-  <!-- ajuste o nome de usuário na URL abaixo se o seu GitHub não for "sidneyspe" -->
+  <title>ElectronShot — Screenshots with annotations in seconds</title>
+  <meta name="description" content="Screen capture tool with selection, annotations and export — 100% local and private. Windows, Linux and macOS. Free, MIT." />
+  <meta property="og:title" content="ElectronShot — Screenshots with annotations in seconds" />
+  <meta property="og:description" content="Press PrintScreen, select, annotate and export. 100% local and private." />
   <meta property="og:image" content="https://sidneyspe.github.io/electronshot/hero.png" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📸</text></svg>" />
   <style>
@@ -47,6 +46,12 @@
     .topbar nav { margin-left: auto; display: flex; gap: 22px; flex-wrap: wrap; }
     .topbar nav a { color: var(--muted); font-size: 14.5px; }
     .topbar nav a:hover { color: var(--text); text-decoration: none; }
+    .lang-btn {
+      cursor: pointer; border: 1px solid var(--border);
+      background: rgba(148, 163, 184, 0.12); color: var(--text);
+      border-radius: 999px; padding: 6px 14px; font-size: 13.5px; font-weight: 600;
+    }
+    .lang-btn:hover { background: rgba(148, 163, 184, 0.22); }
 
     /* ===== hero ===== */
     .hero { padding: 72px 0 24px; text-align: center; position: relative; }
@@ -115,6 +120,8 @@
     .card h3 { font-size: 16.5px; margin-bottom: 8px; }
     .card h3 span { margin-right: 8px; }
     .card p { color: var(--muted); font-size: 14.5px; }
+    .card ul { color: var(--muted); font-size: 14.5px; padding-left: 18px; }
+    .card li + li { margin-top: 4px; }
 
     table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
     .table-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 6px 20px; overflow-x: auto; }
@@ -154,6 +161,7 @@
 
     @media (max-width: 640px) {
       .topbar nav { display: none; }
+      .lang-btn { margin-left: auto; }
       .hero { padding-top: 48px; }
     }
   </style>
@@ -164,11 +172,13 @@
     <div class="wrap">
       <a class="brand" href="#"><span>📸</span>ElectronShot</a>
       <nav>
-        <a href="#funcionalidades">Funcionalidades</a>
-        <a href="#atalhos">Atalhos</a>
-        <a href="#download">Download</a>
-        <a href="#privacidade">Privacidade</a>
+        <a href="#funcionalidades" data-i18n="nav.features">Features</a>
+        <a href="#atalhos" data-i18n="nav.shortcuts">Shortcuts</a>
+        <a href="#download" data-i18n="nav.download">Download</a>
+        <a href="#privacidade" data-i18n="nav.privacy">Privacy</a>
+        <a href="https://gitlab.com/sidneyspe/electronshot" data-i18n="nav.source">Source code</a>
       </nav>
+      <button class="lang-btn" id="langBtn" type="button">🌐 Português</button>
     </div>
   </header>
 
@@ -176,23 +186,23 @@
     <!-- ===== hero ===== -->
     <div class="hero">
       <div class="wrap">
-        <span class="badge">v0.19.0 · grátis e open source (MIT)</span>
-        <h1>Capturas de tela com <em>anotações</em> em segundos</h1>
-        <p class="tagline">
-          Pressione <kbd>PrintScreen</kbd>, a tela congela, você seleciona, anota e exporta.
-          Ferramenta 100% local e privada — nenhuma chamada de rede, a imagem nunca sai da sua máquina.
+        <span class="badge" data-i18n="hero.badge">v0.19.0 · free &amp; open source (MIT)</span>
+        <h1 data-i18n="hero.h1">Screenshots with <em>annotations</em> in seconds</h1>
+        <p class="tagline" data-i18n="hero.tagline">
+          Press <kbd>PrintScreen</kbd>, the screen freezes, you select, annotate and export.
+          A 100% local and private tool — no network calls, the image never leaves your machine.
         </p>
         <div class="cta">
-          <a class="btn btn-primary" href="ElectronShot-Setup-0.19.0.exe" download>⬇️ Baixar para Windows</a>
-          <a class="btn btn-ghost" href="ElectronShot-Portable-0.19.0-win.zip" download>🗂️ Portable (.zip)</a>
+          <a class="btn btn-primary" href="https://sidneyspe.github.io/electronshot/ElectronShot-Setup-0.19.0.exe" download data-i18n="hero.ctaInstaller">⬇️ Download for Windows</a>
+          <a class="btn btn-ghost" href="https://sidneyspe.github.io/electronshot/ElectronShot-Portable-0.19.0-win.zip" download data-i18n="hero.ctaPortable">🗂️ Portable (.zip)</a>
         </div>
-        <p class="meta">Windows x64 · instalador NSIS + portable (.zip) · builds assinados (self-signed)</p>
-        <img class="hero-art" src="hero.png" alt="Arte do ElectronShot: captura com seleção e anotações, toolbar de ferramentas, escudo de privacidade e ícone de tray" />
+        <p class="meta" data-i18n="hero.meta">Windows x64 · NSIS installer + portable (.zip) · signed builds (self-signed)</p>
+        <img class="hero-art" src="hero.png" alt="ElectronShot art: capture with selection and annotations, toolbar, privacy shield and tray icon" />
         <div class="pillars">
-          <div class="pillar"><b>🔒 100% local</b>zero chamadas de rede</div>
-          <div class="pillar"><b>🖥️ Multi-monitor</b>uma overlay por display</div>
-          <div class="pillar"><b>🌐 pt-BR / en-US</b>idioma trocado na hora</div>
-          <div class="pillar"><b>📄 Licença MIT</b>livre para usar e modificar</div>
+          <div class="pillar" data-i18n="hero.p1"><b>🔒 100% local</b>zero network calls</div>
+          <div class="pillar" data-i18n="hero.p2"><b>🖥️ Multi-monitor</b>one overlay per display</div>
+          <div class="pillar" data-i18n="hero.p3"><b>🌐 pt-BR / en-US</b>switches instantly</div>
+          <div class="pillar" data-i18n="hero.p4"><b>📄 MIT license</b>free to use and modify</div>
         </div>
       </div>
     </div>
@@ -200,62 +210,58 @@
     <!-- ===== funcionalidades ===== -->
     <section id="funcionalidades">
       <div class="wrap">
-        <h2>Funcionalidades</h2>
-        <p class="section-sub">
-          Tudo que você espera de uma ferramenta de captura profissional — seleção precisa,
-          anotações ricas e exportação imediata, sem sair do teclado.
+        <h2 data-i18n="feat.h2">Features</h2>
+        <p class="section-sub" data-i18n="feat.sub">
+          Everything you expect from a professional capture tool — precise selection,
+          rich annotations and instant export, without leaving the keyboard.
         </p>
         <div class="grid">
           <div class="card">
-            <h3><span>🎯</span>Captura instantânea</h3>
-            <p>Atalho global configurável (<kbd>PrintScreen</kbd> por padrão): a tela congela e a
-            overlay abre em ~160 ms (captura GDI física + janelas pré-aquecidas). Seleção com
-            redimensionamento por 8 alças e
-            opção de lembrar a última região.</p>
+            <h3 data-i18n="feat.c1h"><span>🎯</span>Instant capture</h3>
+            <p data-i18n="feat.c1p">Configurable global shortcut (<kbd>PrintScreen</kbd> by default): the screen freezes
+            and the overlay opens in ~160 ms (native physical GDI capture + pre-warmed windows).
+            Selection with resizing via 8 handles and an option to remember the last region.</p>
           </div>
           <div class="card">
-            <h3><span>🖥️</span>Multi-monitor</h3>
-            <p>Uma overlay por display (fallback GDI cobre monitores ausentes do DXGI) — ou capture
-            apenas o monitor sob o cursor,
-            como preferir. Nudge por setas e dimensões ao vivo <kbd>W × H</kbd>.</p>
+            <h3 data-i18n="feat.c2h"><span>🖥️</span>Multi-monitor</h3>
+            <p data-i18n="feat.c2p">One overlay per display (GDI fallback covers monitors missing from DXGI) — or capture
+            only the monitor under the cursor, as you prefer. Arrow-key nudge and live
+            <kbd>W × H</kbd> dimensions.</p>
           </div>
           <div class="card">
-            <h3><span>✏️</span>13 ferramentas de anotação</h3>
-            <p>Caneta, marca-texto, seta, linha, retângulo, elipse, texto com toolbar de
-            formatação (B/I/U/S, emojis), nota adesiva estilo post-it,
-            <b>stickers de forma</b> (triângulo, bolha redonda, explosão, hexágono,
-            estrela e balão de fala — texto centralizado com padding), contador
-            automático, borrar e pixelar.</p>
+            <h3 data-i18n="feat.c3h"><span>✏️</span>13 annotation tools</h3>
+            <p data-i18n="feat.c3p">Pen, highlighter, arrow, line, rectangle, ellipse, text with a formatting
+            toolbar (B/I/U/S, emojis), post-it-style sticky note, <b>shape stickers</b>
+            (triangle, round bubble, burst, hexagon, star and speech balloon — centered text
+            with padding), automatic counter, blur and pixelate.</p>
           </div>
           <div class="card">
-            <h3><span>🕹️</span>Manipulação universal</h3>
-            <p>Qualquer elemento inserido pode ser selecionado, movido, redimensionado,
-            rotacionado (<kbd>Shift</kbd> = snap de 15°) e apagado — com undo/redo íntegro
-            (<kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd>). Clique-direito em uma shape recolore
-            <b>só ela</b> com o menu de cores.</p>
+            <h3 data-i18n="feat.c4h"><span>🕹️</span>Universal manipulation</h3>
+            <p data-i18n="feat.c4p">Any inserted element can be selected, moved, resized, rotated
+            (<kbd>Shift</kbd> = 15° snap) and deleted — with consistent undo/redo
+            (<kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd>). Right-click a shape to recolor
+            <b>just that one</b> via the color menu.</p>
           </div>
           <div class="card">
-            <h3><span>🎨</span>Paleta e color picker</h3>
-            <p>Roda de cores HSV completa com campo hexadecimal e cores salvas.
-            Dígitos de atalho (1–9) dentro das bolinhas; recolorir uma shape isolada via
-            clique-direito; contraste automático
-            para legibilidade sobre qualquer cor.</p>
+            <h3 data-i18n="feat.c5h"><span>🎨</span>Palette &amp; color picker</h3>
+            <p data-i18n="feat.c5p">Full HSV color wheel with hex field and saved colors.
+            Hotkey digits (1–9) inside the toolbar bubbles; recolor a single shape via
+            right-click; automatic contrast for readability on any color.</p>
           </div>
           <div class="card">
-            <h3><span>🖲️</span>Scroll ajusta o tamanho</h3>
-            <p>Scroll sobre a seleção muda espessura ou fonte com preview visual
-            na ponta do cursor — o quadrado mostra exatamente o tamanho que será aplicado.</p>
+            <h3 data-i18n="feat.c6h"><span>🖲️</span>Scroll resizes</h3>
+            <p data-i18n="feat.c6p">Scroll over the selection changes thickness or font size with a visual preview
+            at the cursor tip — the square shows exactly the size that will be applied.</p>
           </div>
           <div class="card">
-            <h3><span>📤</span>Exportação imediata</h3>
-            <p><kbd>Ctrl+C</kbd>/<kbd>Enter</kbd> copia a composição final para o clipboard;
-            <kbd>Ctrl+S</kbd> salva PNG/JPG direto no diretório configurado, sem diálogo.</p>
+            <h3 data-i18n="feat.c7h"><span>📤</span>Instant export</h3>
+            <p data-i18n="feat.c7p"><kbd>Ctrl+C</kbd>/<kbd>Enter</kbd> copies the final composition to the clipboard;
+            <kbd>Ctrl+S</kbd> saves PNG/JPG straight to the configured directory, no dialog.</p>
           </div>
           <div class="card">
-            <h3><span>⚙️</span>Configurações em abas</h3>
-            <p>Atalhos em modo "capturar tecla" com validação, hotkeys por ferramenta,
-            fonte padrão, paleta customizável, backup/importação em JSON e
-            iniciar com o sistema.</p>
+            <h3 data-i18n="feat.c8h"><span>⚙️</span>Settings in tabs</h3>
+            <p data-i18n="feat.c8p">Shortcuts in "capture key" mode with validation, per-tool hotkeys,
+            default font, customizable palette, JSON backup/import and start with the system.</p>
           </div>
         </div>
       </div>
@@ -264,21 +270,21 @@
     <!-- ===== atalhos ===== -->
     <section id="atalhos">
       <div class="wrap">
-        <h2>Atalhos essenciais</h2>
-        <p class="section-sub">Todos configuráveis nas configurações — estes são os padrões.</p>
+        <h2 data-i18n="keys.h2">Essential shortcuts</h2>
+        <p class="section-sub" data-i18n="keys.sub">All configurable in settings — these are the defaults.</p>
         <div class="table-card">
           <table>
             <tbody>
-              <tr><td>🟢 Iniciar a captura (de qualquer lugar do sistema)</td><td class="keys"><kbd>PrintScreen</kbd> · <kbd>Ctrl+Alt+A</kbd></td></tr>
-              <tr><td>📋 Copiar a composição para o clipboard</td><td class="keys"><kbd>Ctrl+C</kbd> / <kbd>Enter</kbd></td></tr>
-              <tr><td>💾 Salvar PNG/JPG</td><td class="keys"><kbd>Ctrl+S</kbd></td></tr>
-              <tr><td>↩️ Desfazer / refazer</td><td class="keys"><kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd></td></tr>
-              <tr><td>🗑️ Apagar o elemento selecionado</td><td class="keys"><kbd>Del</kbd></td></tr>
-              <tr><td>🧰 Trocar de ferramenta</td><td class="keys"><kbd>S P H A L R O T N C B M</kbd></td></tr>
-              <tr><td>🎨 Escolher cor da paleta</td><td class="keys"><kbd>1</kbd>–<kbd>9</kbd> / <kbd>0</kbd></td></tr>
-              <tr><td>🎡 Color picker de contexto</td><td class="keys"><kbd>Botão direito</kbd></td></tr>
-              <tr><td>↔️ Mover a seleção 1 px (10 px com Shift)</td><td class="keys"><kbd>Setas</kbd></td></tr>
-              <tr><td>❌ Cancelar / fechar a captura</td><td class="keys"><kbd>Esc</kbd></td></tr>
+              <tr><td data-i18n="keys.r1">🟢 Start a capture (from anywhere in the system)</td><td class="keys"><kbd>PrintScreen</kbd> · <kbd>Ctrl+Alt+A</kbd></td></tr>
+              <tr><td data-i18n="keys.r2">📋 Copy the composition to the clipboard</td><td class="keys"><kbd>Ctrl+C</kbd> / <kbd>Enter</kbd></td></tr>
+              <tr><td data-i18n="keys.r3">💾 Save PNG/JPG</td><td class="keys"><kbd>Ctrl+S</kbd></td></tr>
+              <tr><td data-i18n="keys.r4">↩️ Undo / redo</td><td class="keys"><kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd></td></tr>
+              <tr><td data-i18n="keys.r5">🗑️ Delete the selected element</td><td class="keys"><kbd>Del</kbd></td></tr>
+              <tr><td data-i18n="keys.r6">🧰 Switch tool</td><td class="keys"><kbd>S P H A L R O T N C B M</kbd></td></tr>
+              <tr><td data-i18n="keys.r7">🎨 Pick a palette color</td><td class="keys"><kbd>1</kbd>–<kbd>9</kbd> / <kbd>0</kbd></td></tr>
+              <tr><td data-i18n="keys.r8">🎡 Context color picker</td><td class="keys"><kbd>Right-click</kbd></td></tr>
+              <tr><td data-i18n="keys.r9">↔️ Move the selection 1 px (10 px with Shift)</td><td class="keys"><kbd>Arrows</kbd></td></tr>
+              <tr><td data-i18n="keys.r10">❌ Cancel / close the capture</td><td class="keys"><kbd>Esc</kbd></td></tr>
             </tbody>
           </table>
         </div>
@@ -288,15 +294,17 @@
     <!-- ===== download ===== -->
     <section id="download">
       <div class="wrap">
-        <h2>Download</h2>
-        <p class="section-sub">Baixe direto desta página — sem cadastro, sem telemetria, sem bundling.</p>
+        <h2 data-i18n="dl.h2">Download</h2>
+        <p class="section-sub" data-i18n="dl.sub">Download right from this page — no sign-up, no telemetry, no bundling.</p>
         <div class="download-box">
-          <a class="btn btn-primary" href="ElectronShot-Setup-0.19.0.exe" download>⬇️ ElectronShot Setup 0.19.0 (Windows x64 · ~83 MB)</a>
-          <a class="btn btn-ghost" href="ElectronShot-Portable-0.19.0-win.zip" download>🗂️ Baixar versão portable (.zip · ~97 MB)</a>
-          <p>🔗 download direto pelo navegador · sombra SHA-256 do arquivo publicada no repositório</p>
+          <a class="btn btn-primary" href="https://sidneyspe.github.io/electronshot/ElectronShot-Setup-0.19.0.exe" download data-i18n="dl.installer">⬇️ ElectronShot Setup 0.19.0 (Windows x64 · ~83 MB)</a>
+          <a class="btn btn-ghost" href="https://sidneyspe.github.io/electronshot/ElectronShot-Portable-0.19.0-win.zip" download data-i18n="dl.portable">🗂️ Portable version (.zip · ~97 MB)</a>
+          <p data-i18n="dl.note">🔗 direct browser download · SHA-256 checksum published in the repository</p>
           <div class="dl-grid">
-            <div class="dl-item"><b>🪟 Windows 10/11 · x64</b><br />Instalador NSIS assistido: licença → diretório → atalhos → finalizar. Opção de iniciar junto com o sistema; o <kbd>PrintScreen</kbd> passa a abrir a captura enquanto o app roda.</div>
-            <div class="dl-item"><b>⚠️ SmartScreen</b><br />Executável sem assinatura de certificado comercial: se o Windows alertar, clique em "Mais informações → Executar assim mesmo".</div>
+            <div class="dl-item" data-i18n="dl.win"><b>🪟 Windows 10/11 · x64</b><br />Guided NSIS installer: license → directory → shortcuts → finish.
+            Option to start with the system; <kbd>PrintScreen</kbd> opens the capture while the app runs.</div>
+            <div class="dl-item" data-i18n="dl.smartscreen"><b>⚠️ SmartScreen</b><br />Executable without a commercial certificate:
+            if Windows warns you, click "More info → Run anyway".</div>
           </div>
         </div>
       </div>
@@ -305,12 +313,12 @@
     <!-- ===== privacidade ===== -->
     <section id="privacidade">
       <div class="wrap">
-        <h2>Privacidade por padrão</h2>
-        <p class="section-sub">Nada de nuvem, nada de contas, nada de rastreamento.</p>
+        <h2 data-i18n="priv.h2">Privacy by default</h2>
+        <p class="section-sub" data-i18n="priv.sub">No cloud, no accounts, no tracking.</p>
         <div class="privacy">
-          <div class="card"><span class="icon">❌</span><b>Zero chamadas de rede</b><br />O app não tem nem dependência de rede — funciona 100% offline.</div>
-          <div class="card"><span class="icon">🖼️</span><b>Sua imagem não sai da máquina</b><br />A captura e as anotações vivem só na memória até você exportar.</div>
-          <div class="card"><span class="icon">💾</span><b>Configurações locais</b><br />Tudo salvo em <code>%APPDATA%/electronshot/settings.json</code> — portátil e auditável.</div>
+          <div class="card" data-i18n="priv.c1"><span class="icon">❌</span><b>Zero network calls</b><br />The app has no network dependency at all — works 100% offline.</div>
+          <div class="card" data-i18n="priv.c2"><span class="icon">🖼️</span><b>Your image never leaves the machine</b><br />The capture and annotations live only in memory until you export.</div>
+          <div class="card" data-i18n="priv.c3"><span class="icon">💾</span><b>Local settings</b><br />Everything saved to <code>%APPDATA%/electronshot/settings.json</code> — portable and auditable.</div>
         </div>
       </div>
     </section>
@@ -318,10 +326,171 @@
 
   <footer>
     <div class="wrap">
-      <div class="credit">Desenvolvido por <a href="mailto:sidneyspe@gmail.com">sidneyspe</a> · <a href="mailto:sidneyspe@gmail.com">sidneyspe@gmail.com</a></div>
-      <p>📸 ElectronShot · licença MIT</p>
+      <div class="credit" data-i18n="foot.credit">Developed by <a href="mailto:sidneyspe@gmail.com">sidneyspe</a> · <a href="mailto:sidneyspe@gmail.com">sidneyspe@gmail.com</a></div>
+      <p data-i18n="foot.p">📸 ElectronShot · MIT license · <a href="https://gitlab.com/sidneyspe/electronshot">source code</a></p>
     </div>
   </footer>
+
+  <script>
+    // i18n do site: EN é o padrão; PT-BR opcional via botão, localStorage ou ?lang=
+    const I18N = {
+      'en-US': {
+        'meta.title': 'ElectronShot — Screenshots with annotations in seconds',
+        'nav.features': 'Features',
+        'nav.shortcuts': 'Shortcuts',
+        'nav.download': 'Download',
+        'nav.privacy': 'Privacy',
+        'nav.source': 'Source code',
+        'hero.badge': 'v0.19.0 · free &amp; open source (MIT)',
+        'hero.h1': 'Screenshots with <em>annotations</em> in seconds',
+        'hero.tagline': 'Press <kbd>PrintScreen</kbd>, the screen freezes, you select, annotate and export. A 100% local and private tool — no network calls, the image never leaves your machine.',
+        'hero.ctaInstaller': '⬇️ Download for Windows',
+        'hero.ctaPortable': '🗂️ Portable (.zip)',
+        'hero.meta': 'Windows x64 · NSIS installer + portable (.zip) · signed builds (self-signed)',
+        'hero.alt': 'ElectronShot art: capture with selection and annotations, toolbar, privacy shield and tray icon',
+        'hero.p1': '<b>🔒 100% local</b>zero network calls',
+        'hero.p2': '<b>🖥️ Multi-monitor</b>one overlay per display',
+        'hero.p3': '<b>🌐 pt-BR / en-US</b>switches instantly',
+        'hero.p4': '<b>📄 MIT license</b>free to use and modify',
+        'feat.h2': 'Features',
+        'feat.sub': 'Everything you expect from a professional capture tool — precise selection, rich annotations and instant export, without leaving the keyboard.',
+        'feat.c1h': '<span>🎯</span>Instant capture',
+        'feat.c1p': 'Configurable global shortcut (<kbd>PrintScreen</kbd> by default): the screen freezes and the overlay opens in ~160 ms (native physical GDI capture + pre-warmed windows). Selection with resizing via 8 handles and an option to remember the last region.',
+        'feat.c2h': '<span>🖥️</span>Multi-monitor',
+        'feat.c2p': 'One overlay per display (GDI fallback covers monitors missing from DXGI) — or capture only the monitor under the cursor, as you prefer. Arrow-key nudge and live <kbd>W × H</kbd> dimensions.',
+        'feat.c3h': '<span>✏️</span>13 annotation tools',
+        'feat.c3p': 'Pen, highlighter, arrow, line, rectangle, ellipse, text with a formatting toolbar (B/I/U/S, emojis), post-it-style sticky note, <b>shape stickers</b> (triangle, round bubble, burst, hexagon, star and speech balloon — centered text with padding), automatic counter, blur and pixelate.',
+        'feat.c4h': '<span>🕹️</span>Universal manipulation',
+        'feat.c4p': 'Any inserted element can be selected, moved, resized, rotated (<kbd>Shift</kbd> = 15° snap) and deleted — with consistent undo/redo (<kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd>). Right-click a shape to recolor <b>just that one</b> via the color menu.',
+        'feat.c5h': '<span>🎨</span>Palette &amp; color picker',
+        'feat.c5p': 'Full HSV color wheel with hex field and saved colors. Hotkey digits (1–9) inside the toolbar bubbles; recolor a single shape via right-click; automatic contrast for readability on any color.',
+        'feat.c6h': '<span>🖲️</span>Scroll resizes',
+        'feat.c6p': 'Scroll over the selection changes thickness or font size with a visual preview at the cursor tip — the square shows exactly the size that will be applied.',
+        'feat.c7h': '<span>📤</span>Instant export',
+        'feat.c7p': '<kbd>Ctrl+C</kbd>/<kbd>Enter</kbd> copies the final composition to the clipboard; <kbd>Ctrl+S</kbd> saves PNG/JPG straight to the configured directory, no dialog.',
+        'feat.c8h': '<span>⚙️</span>Settings in tabs',
+        'feat.c8p': 'Shortcuts in "capture key" mode with validation, per-tool hotkeys, default font, customizable palette, JSON backup/import and start with the system.',
+        'keys.h2': 'Essential shortcuts',
+        'keys.sub': 'All configurable in settings — these are the defaults.',
+        'keys.r1': '🟢 Start a capture (from anywhere in the system)',
+        'keys.r2': '📋 Copy the composition to the clipboard',
+        'keys.r3': '💾 Save PNG/JPG',
+        'keys.r4': '↩️ Undo / redo',
+        'keys.r5': '🗑️ Delete the selected element',
+        'keys.r6': '🧰 Switch tool',
+        'keys.r7': '🎨 Pick a palette color',
+        'keys.r8': '🎡 Context color picker',
+        'keys.r9': '↔️ Move the selection 1 px (10 px with Shift)',
+        'keys.r10': '❌ Cancel / close the capture',
+        'dl.h2': 'Download',
+        'dl.sub': 'Download right from this page — no sign-up, no telemetry, no bundling.',
+        'dl.installer': '⬇️ ElectronShot Setup 0.19.0 (Windows x64 · ~83 MB)',
+        'dl.portable': '🗂️ Portable version (.zip · ~97 MB)',
+        'dl.note': '🔗 direct browser download · SHA-256 checksum published in the repository',
+        'dl.win': '<b>🪟 Windows 10/11 · x64</b><br />Guided NSIS installer: license → directory → shortcuts → finish. Option to start with the system; <kbd>PrintScreen</kbd> opens the capture while the app runs.',
+        'dl.smartscreen': '<b>⚠️ SmartScreen</b><br />Executable without a commercial certificate: if Windows warns you, click "More info → Run anyway".',
+        'priv.h2': 'Privacy by default',
+        'priv.sub': 'No cloud, no accounts, no tracking.',
+        'priv.c1': '<span class="icon">❌</span><b>Zero network calls</b><br />The app has no network dependency at all — works 100% offline.',
+        'priv.c2': '<span class="icon">🖼️</span><b>Your image never leaves the machine</b><br />The capture and annotations live only in memory until you export.',
+        'priv.c3': '<span class="icon">💾</span><b>Local settings</b><br />Everything saved to <code>%APPDATA%/electronshot/settings.json</code> — portable and auditable.',
+        'foot.credit': 'Developed by <a href="mailto:sidneyspe@gmail.com">sidneyspe</a> · <a href="mailto:sidneyspe@gmail.com">sidneyspe@gmail.com</a>',
+        'foot.p': '📸 ElectronShot · MIT license · <a href="https://gitlab.com/sidneyspe/electronshot">source code</a>'
+      },
+      'pt-BR': {
+        'meta.title': 'ElectronShot — Capturas de tela com anotações em segundos',
+        'nav.features': 'Funcionalidades',
+        'nav.shortcuts': 'Atalhos',
+        'nav.download': 'Download',
+        'nav.privacy': 'Privacidade',
+        'nav.source': 'Código-fonte',
+        'hero.badge': 'v0.19.0 · grátis e open source (MIT)',
+        'hero.h1': 'Capturas de tela com <em>anotações</em> em segundos',
+        'hero.tagline': 'Pressione <kbd>PrintScreen</kbd>, a tela congela, você seleciona, anota e exporta. Ferramenta 100% local e privada — nenhuma chamada de rede, a imagem nunca sai da sua máquina.',
+        'hero.ctaInstaller': '⬇️ Baixar para Windows',
+        'hero.ctaPortable': '🗂️ Portable (.zip)',
+        'hero.meta': 'Windows x64 · instalador NSIS + portable (.zip) · builds assinados (self-signed)',
+        'hero.alt': 'Arte do ElectronShot: captura com seleção e anotações, toolbar de ferramentas, escudo de privacidade e ícone de tray',
+        'hero.p1': '<b>🔒 100% local</b>zero chamadas de rede',
+        'hero.p2': '<b>🖥️ Multi-monitor</b>uma overlay por display',
+        'hero.p3': '<b>🌐 pt-BR / en-US</b>idioma trocado na hora',
+        'hero.p4': '<b>📄 Licença MIT</b>livre para usar e modificar',
+        'feat.h2': 'Funcionalidades',
+        'feat.sub': 'Tudo que você espera de uma ferramenta de captura profissional — seleção precisa, anotações ricas e exportação imediata, sem sair do teclado.',
+        'feat.c1h': '<span>🎯</span>Captura instantânea',
+        'feat.c1p': 'Atalho global configurável (<kbd>PrintScreen</kbd> por padrão): a tela congela e a overlay abre em ~160 ms (captura GDI física + janelas pré-aquecidas). Seleção com redimensionamento por 8 alças e opção de lembrar a última região.',
+        'feat.c2h': '<span>🖥️</span>Multi-monitor',
+        'feat.c2p': 'Uma overlay por display (fallback GDI cobre monitores ausentes do DXGI) — ou capture apenas o monitor sob o cursor, como preferir. Nudge por setas e dimensões ao vivo <kbd>W × H</kbd>.',
+        'feat.c3h': '<span>✏️</span>13 ferramentas de anotação',
+        'feat.c3p': 'Caneta, marca-texto, seta, linha, retângulo, elipse, texto com toolbar de formatação (B/I/U/S, emojis), nota adesiva estilo post-it, <b>stickers de forma</b> (triângulo, bolha redonda, explosão, hexágono, estrela e balão de fala — texto centralizado com padding), contador automático, borrar e pixelar.',
+        'feat.c4h': '<span>🕹️</span>Manipulação universal',
+        'feat.c4p': 'Qualquer elemento inserido pode ser selecionado, movido, redimensionado, rotacionado (<kbd>Shift</kbd> = snap de 15°) e apagado — com undo/redo íntegro (<kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd>). Clique-direito em uma shape recolore <b>só ela</b> com o menu de cores.',
+        'feat.c5h': '<span>🎨</span>Paleta e color picker',
+        'feat.c5p': 'Roda de cores HSV completa com campo hexadecimal e cores salvas. Dígitos de atalho (1–9) dentro das bolinhas; recolorir uma shape isolada via clique-direito; contraste automático para legibilidade sobre qualquer cor.',
+        'feat.c6h': '<span>🖲️</span>Scroll ajusta o tamanho',
+        'feat.c6p': 'Scroll sobre a seleção muda espessura ou fonte com preview visual na ponta do cursor — o quadrado mostra exatamente o tamanho que será aplicado.',
+        'feat.c7h': '<span>📤</span>Exportação imediata',
+        'feat.c7p': '<kbd>Ctrl+C</kbd>/<kbd>Enter</kbd> copia a composição final para o clipboard; <kbd>Ctrl+S</kbd> salva PNG/JPG direto no diretório configurado, sem diálogo.',
+        'feat.c8h': '<span>⚙️</span>Configurações em abas',
+        'feat.c8p': 'Atalhos em modo "capturar tecla" com validação, hotkeys por ferramenta, fonte padrão, paleta customizável, backup/importação em JSON e iniciar com o sistema.',
+        'keys.h2': 'Atalhos essenciais',
+        'keys.sub': 'Todos configuráveis nas configurações — estes são os padrões.',
+        'keys.r1': '🟢 Iniciar a captura (de qualquer lugar do sistema)',
+        'keys.r2': '📋 Copiar a composição para o clipboard',
+        'keys.r3': '💾 Salvar PNG/JPG',
+        'keys.r4': '↩️ Desfazer / refazer',
+        'keys.r5': '🗑️ Apagar o elemento selecionado',
+        'keys.r6': '🧰 Trocar de ferramenta',
+        'keys.r7': '🎨 Escolher cor da paleta',
+        'keys.r8': '🎡 Color picker de contexto',
+        'keys.r9': '↔️ Mover a seleção 1 px (10 px com Shift)',
+        'keys.r10': '❌ Cancelar / fechar a captura',
+        'dl.h2': 'Download',
+        'dl.sub': 'Baixe direto desta página — sem cadastro, sem telemetria, sem bundling.',
+        'dl.installer': '⬇️ ElectronShot Setup 0.19.0 (Windows x64 · ~83 MB)',
+        'dl.portable': '🗂️ Baixar versão portable (.zip · ~97 MB)',
+        'dl.note': '🔗 download direto pelo navegador · sombra SHA-256 do arquivo publicada no repositório',
+        'dl.win': '<b>🪟 Windows 10/11 · x64</b><br />Instalador NSIS assistido: licença → diretório → atalhos → finalizar. Opção de iniciar junto com o sistema; o <kbd>PrintScreen</kbd> passa a abrir a captura enquanto o app roda.',
+        'dl.smartscreen': '<b>⚠️ SmartScreen</b><br />Executável sem assinatura de certificado comercial: se o Windows alertar, clique em "Mais informações → Executar assim mesmo".',
+        'priv.h2': 'Privacidade por padrão',
+        'priv.sub': 'Nada de nuvem, nada de contas, nada de rastreamento.',
+        'priv.c1': '<span class="icon">❌</span><b>Zero chamadas de rede</b><br />O app não tem nem dependência de rede — funciona 100% offline.',
+        'priv.c2': '<span class="icon">🖼️</span><b>Sua imagem não sai da máquina</b><br />A captura e as anotações vivem só na memória até você exportar.',
+        'priv.c3': '<span class="icon">💾</span><b>Configurações locais</b><br />Tudo salvo em <code>%APPDATA%/electronshot/settings.json</code> — portátil e auditável.',
+        'foot.credit': 'Desenvolvido por <a href="mailto:sidneyspe@gmail.com">sidneyspe</a> · <a href="mailto:sidneyspe@gmail.com">sidneyspe@gmail.com</a>',
+        'foot.p': '📸 ElectronShot · licença MIT · <a href="https://gitlab.com/sidneyspe/electronshot">código-fonte</a>'
+      }
+    }
+
+    const SITE_LANG_KEY = 'es-site-lang'
+
+    function resolveLang() {
+      const q = new URLSearchParams(location.search).get('lang')
+      if (q && I18N[q]) return q
+      const saved = localStorage.getItem(SITE_LANG_KEY)
+      if (saved && I18N[saved]) return saved
+      return 'en-US' // padrão do site: inglês
+    }
+
+    function applyLang(lang) {
+      document.documentElement.lang = lang
+      document.title = I18N[lang]['meta.title']
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const v = I18N[lang][el.getAttribute('data-i18n')]
+        if (v != null) el.innerHTML = v
+      })
+      const img = document.querySelector('.hero-art')
+      if (img) img.alt = I18N[lang]['hero.alt']
+      const btn = document.getElementById('langBtn')
+      if (btn) btn.textContent = lang === 'pt-BR' ? '🌐 English' : '🌐 Português'
+      localStorage.setItem(SITE_LANG_KEY, lang)
+    }
+
+    document.getElementById('langBtn').addEventListener('click', () => {
+      applyLang(document.documentElement.lang === 'pt-BR' ? 'en-US' : 'pt-BR')
+    })
+    applyLang(resolveLang())
+  </script>
 
 </body>
 </html>
