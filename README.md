@@ -4,7 +4,7 @@ Este repositório publica o site do **ElectronShot**.
 
 <p align="center">
   <a href="https://sidneyspe.github.io/electronshot/"><strong>🌐 Abrir o site</strong></a> ·
-  <a href="https://apps.microsoft.com/store/search?query=ElectronShot"><strong>🛍️ Comprar na Microsoft Store</strong></a>
+  <a href="https://apps.microsoft.com/detail/9pgr6d9w7ndx"><strong>🛍️ Comprar na Microsoft Store</strong></a>
 </p>
 
 ElectronShot é uma ferramenta de captura de tela com seleção e anotações —
