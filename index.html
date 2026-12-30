@@ -134,6 +134,31 @@
     }
     .keys { text-align: right; width: 40%; }
 
+    /* ===== novidades (changelog) ===== */
+    .news { display: flex; flex-direction: column; gap: 14px; }
+    .news-item {
+      display: flex; gap: 16px; align-items: flex-start;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px 22px;
+    }
+    .news-item.hot { border-color: rgba(34, 211, 238, 0.45); }
+    .news-item .emoji {
+      font-size: 26px; line-height: 1; flex-shrink: 0;
+      width: 54px; height: 54px; display: flex; align-items: center; justify-content: center;
+      background: rgba(167, 139, 250, 0.14); border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: 12px;
+    }
+    .news-body { min-width: 0; }
+    .news-body h3 { font-size: 15.5px; margin-bottom: 4px; }
+    .news-body p { color: var(--muted); font-size: 14px; }
+    .news-body b { color: var(--text); }
+    .news-body .tag {
+      font-size: 11px; font-weight: 600; color: var(--cyan);
+      background: rgba(34, 211, 238, 0.12); border: 1px solid rgba(34, 211, 238, 0.35);
+      padding: 2px 9px; border-radius: 999px; margin-left: 8px;
+      vertical-align: middle; white-space: nowrap;
+    }
+
     /* ===== download ===== */
     .download-box {
       background: linear-gradient(135deg, rgba(124, 58, 237, 0.18), rgba(34, 211, 238, 0.08));
@@ -173,6 +198,7 @@
       <a class="brand" href="#"><span>📸</span>ElectronShot</a>
       <nav>
         <a href="#funcionalidades" data-i18n="nav.features">Features</a>
+        <a href="#novidades" data-i18n="nav.news">🆕 What's new</a>
         <a href="#atalhos" data-i18n="nav.shortcuts">Shortcuts</a>
         <a href="#download" data-i18n="nav.download">Get the app</a>
         <a href="#privacidade" data-i18n="nav.privacy">Privacy</a>
@@ -185,7 +211,7 @@
     <!-- ===== hero ===== -->
     <div class="hero">
       <div class="wrap">
-        <span class="badge" data-i18n="hero.badge">v0.22.8 · Microsoft Store</span>
+        <span class="badge" data-i18n="hero.badge">v0.23.1 · Microsoft Store</span>
         <h1 data-i18n="hero.h1">Screenshots with <em>annotations</em> in seconds</h1>
         <p class="tagline" data-i18n="hero.tagline">
           Press <kbd>PrintScreen</kbd>, the screen freezes, you select, annotate and export.
@@ -265,6 +291,27 @@
       </div>
     </section>
 
+    <!-- ===== novidades (changelog v0.23) ===== -->
+    <section id="novidades">
+      <div class="wrap">
+        <h2 data-i18n="news.h2">🆕 What's new in v0.23</h2>
+        <p class="section-sub" data-i18n="news.sub">
+          Fresh out of the oven today 🍞 — a capture hint, auto-save, a full history gallery,
+          taskbar presence, Google Calendar folders, PrintScreen domination and a bug fix.
+        </p>
+        <div class="news">
+          <div class="news-item hot" data-i18n="news.n1"></div>
+          <div class="news-item" data-i18n="news.n2"></div>
+          <div class="news-item" data-i18n="news.n3"></div>
+          <div class="news-item" data-i18n="news.n4"></div>
+          <div class="news-item" data-i18n="news.n5"></div>
+          <div class="news-item" data-i18n="news.n6"></div>
+          <div class="news-item" data-i18n="news.n7"></div>
+          <div class="news-item" data-i18n="news.n8"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== atalhos ===== -->
     <section id="atalhos">
       <div class="wrap">
@@ -333,10 +380,11 @@
       'en-US': {
         'meta.title': 'ElectronShot — Screenshots with annotations in seconds',
         'nav.features': 'Features',
+        'nav.news': '🆕 What\'s new',
         'nav.shortcuts': 'Shortcuts',
         'nav.download': 'Get the app',
         'nav.privacy': 'Privacy',
-        'hero.badge': 'v0.22.8 · Microsoft Store',
+        'hero.badge': 'v0.23.1 · Microsoft Store',
         'hero.h1': 'Screenshots with <em>annotations</em> in seconds',
         'hero.tagline': 'Press <kbd>PrintScreen</kbd>, the screen freezes, you select, annotate and export. A 100% local and private tool — no network calls, the image never leaves your machine.',
         'hero.ctaStore': '🛍️ Get it on the Microsoft Store',
@@ -377,6 +425,16 @@
         'keys.r9': '↔️ Move the selection 1 px (10 px with Shift)',
         'keys.r10': '❌ Cancel / close the capture',
         'keys.r11': '🖨️ Duplicate the selected area (internal clipboard)',
+        'news.h2': '🆕 What\'s new in v0.23',
+        'news.sub': 'Fresh out of the oven today 🍞 — a capture hint, auto-save, a full history gallery, taskbar presence, Google Calendar folders, PrintScreen domination and one bug squashed.',
+        'news.n1': '<span class="emoji">🪄</span><div class="news-body"><h3>The screen invites you to select ✨<span class="tag">capture</span></h3><p>Before you even drag, the frozen screen shows a <b>"Drag to select a screen area"</b> badge and a glowing border around the selectable area. Both vanish the instant you start dragging.</p></div>',
+        'news.n2': '<span class="emoji">💾</span><div class="news-body"><h3>Auto-save every capture 📁<span class="tag">export</span></h3><p>Confirm with <kbd>Enter</kbd> and the PNG lands in your save folder (<b>Documents\\ElectronShot</b> by default) with a timestamp name like <code>20261230_09_47_11_electronshot_printscreen.png</code> — while still copying to the clipboard. Prefer copy-only or save-only? Pick the post-capture action in settings.</p></div>',
+        'news.n3': '<span class="emoji">🗂️</span><div class="news-body"><h3>History gallery 🖼️<span class="tag">new window</span></h3><p>A brand-new <b>History</b> window (tray or taskbar) shows every saved capture with thumbnails, dates and folder browsing via breadcrumbs. Double-click opens the image, 🗑️ sends it to the Recycle Bin, and you can create new folders — all 100% local.</p></div>',
+        'news.n4': '<span class="emoji">🤏</span><div class="news-body"><h3>Drag &amp; drop everywhere 🧲<span class="tag">gallery</span></h3><p>Drag an image onto a folder to <b>move</b> it (never overwrites — collisions become "name (2).ext"). Drag files straight from the Explorer into the window to <b>import</b> copies into the current folder or a specific one.</p></div>',
+        'news.n5': '<span class="emoji">📌</span><div class="news-body"><h3>Pinned to the taskbar too 🎯<span class="tag">settings</span></h3><p>Beyond the tray icon, ElectronShot can now live on the Windows taskbar — and clicking the button opens your <b>History</b> gallery instantly.</p></div>',
+        'news.n6': '<span class="emoji">📅</span><div class="news-body"><h3>Google Calendar → folders 🗃️<span class="tag">integrations</span></h3><p>Connect your account in the new <b>Integrations</b> tab and every calendar becomes a folder inside your save directory — synced on demand and on every boot. Only calendar <b>names</b> are read: your images never leave the machine.</p></div>',
+        'news.n7': '<span class="emoji">⌨️</span><div class="news-body"><h3>PrintScreen is yours again 👑<span class="tag">installer</span></h3><p>Installing ElectronShot disables the Windows accessibility shortcut that hijacks <kbd>PrtScr</kbd> for the system snipping tool — while the app runs, the key is 100% yours. Uninstalling politely restores the default.</p></div>',
+        'news.n8': '<span class="emoji">🛠️</span><div class="news-body"><h3>Quit that actually quits 🚪<span class="tag">fix</span></h3><p>Found and squashed: on Windows, <b>"Quit"</b> in the tray menu could leave the app running invisibly with a warm capture cache. Now it exits cleanly.</p></div>',
         'dl.h2': 'Get it on the Microsoft Store',
         'dl.sub': 'One-time purchase, no subscription. Installation and updates handled by the Microsoft Store.',
         'dl.store': '🛍️ Buy ElectronShot on the Microsoft Store',
@@ -392,10 +450,11 @@
       'pt-BR': {
         'meta.title': 'ElectronShot — Capturas de tela com anotações em segundos',
         'nav.features': 'Funcionalidades',
+        'nav.news': '🆕 Novidades',
         'nav.shortcuts': 'Atalhos',
         'nav.download': 'Comprar',
         'nav.privacy': 'Privacidade',
-        'hero.badge': 'v0.22.8 · Microsoft Store',
+        'hero.badge': 'v0.23.1 · Microsoft Store',
         'hero.h1': 'Capturas de tela com <em>anotações</em> em segundos',
         'hero.tagline': 'Pressione <kbd>PrintScreen</kbd>, a tela congela, você seleciona, anota e exporta. Ferramenta 100% local e privada — nenhuma chamada de rede, a imagem nunca sai da sua máquina.',
         'hero.ctaStore': '🛍️ Comprar na Microsoft Store',
@@ -436,6 +495,16 @@
         'keys.r9': '↔️ Mover a seleção 1 px (10 px com Shift)',
         'keys.r10': '❌ Cancelar / fechar a captura',
         'keys.r11': '🖨️ Duplicar a área selecionada (clipboard interno)',
+        'news.h2': '🆕 Novidades da v0.23',
+        'news.sub': 'Saiam do forno hoje 🍞 — dica de captura, auto-save, galeria de histórico completa, barra de tarefas, pastas do Google Agenda, domínio total do PrintScreen e um bug a menos.',
+        'news.n1': '<span class="emoji">🪄</span><div class="news-body"><h3>A tela te convida a selecionar ✨<span class="tag">captura</span></h3><p>Antes mesmo de arrastar, a tela congelada mostra o selo <b>"Arraste para selecionar uma área da tela"</b> e uma borda brilhante ao redor da área selecionável. Os dois somem no instante em que o arraste começa.</p></div>',
+        'news.n2': '<span class="emoji">💾</span><div class="news-body"><h3>Auto-save de toda captura 📁<span class="tag">exportação</span></h3><p>Confirme com <kbd>Enter</kbd> e o PNG cai na pasta de salvamento (<b>Documentos\\ElectronShot</b> por padrão) com nome de timestamp como <code>20261230_09_47_11_electronshot_printscreen.png</code> — e continua copiando para o clipboard. Prefere só copiar ou só salvar? Escolha a ação pós-captura nas configurações.</p></div>',
+        'news.n3': '<span class="emoji">🗂️</span><div class="news-body"><h3>Galeria de Histórico 🖼️<span class="tag">janela nova</span></h3><p>A janela de <b>Histórico</b> (tray ou barra de tarefas) mostra cada captura salva com thumbnails, datas e navegação por pastas com breadcrumb. Duplo clique abre a imagem, 🗑️ manda para a lixeira e você cria pastas novas — tudo 100% local.</p></div>',
+        'news.n4': '<span class="emoji">🤏</span><div class="news-body"><h3>Drag &amp; drop em tudo 🧲<span class="tag">galeria</span></h3><p>Arraste uma imagem até uma pasta para <b>mover</b> (nunca sobrescreve — colisões viram "nome (2).ext"). Arraste arquivos direto do Explorer para a janela para <b>importar</b> cópias na pasta atual ou em uma pasta específica.</p></div>',
+        'news.n5': '<span class="emoji">📌</span><div class="news-body"><h3>Fixado na barra de tarefas também 🎯<span class="tag">configurações</span></h3><p>Além do ícone no tray, o ElectronShot agora pode viver na barra de tarefas do Windows — e o clique no botão abre a galeria de <b>Histórico</b> na hora.</p></div>',
+        'news.n6': '<span class="emoji">📅</span><div class="news-body"><h3>Google Agenda → pastas 🗃️<span class="tag">integrações</span></h3><p>Conecte sua conta na nova aba <b>Integrações</b> e cada agenda vira uma pasta dentro do diretório de salvamento — sincronizada sob demanda e a cada boot. Só os <b>nomes</b> das agendas são lidos: suas imagens nunca saem da máquina.</p></div>',
+        'news.n7': '<span class="emoji">⌨️</span><div class="news-body"><h3>O PrintScreen é seu de novo 👑<span class="tag">instalação</span></h3><p>Instalar o ElectronShot desativa o atalho de acessibilidade do Windows que sequestra o <kbd>PrtScr</kbd> para a captura do sistema — enquanto o app roda, a tecla é 100% sua. A desinstalação restaura o padrão, com educação.</p></div>',
+        'news.n8': '<span class="emoji">🛠️</span><div class="news-body"><h3>Sair que realmente sai 🚪<span class="tag">correção</span></h3><p>Achado e corrigido: no Windows, o <b>"Sair"</b> do menu do tray podia deixar o app rodando invisível, com o cache de captura aquecido. Agora ele encerra de verdade.</p></div>',
         'dl.h2': 'Compre na Microsoft Store',
         'dl.sub': 'Compra única, sem assinatura. Instalação e atualizações pela Microsoft Store.',
         'dl.store': '🛍️ Comprar o ElectronShot na Microsoft Store',
